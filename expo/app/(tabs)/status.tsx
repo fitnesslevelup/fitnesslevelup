@@ -22,6 +22,7 @@ export default function StatusScreen() {
   const total = totalXpToFinish();
   const rival = rivalForLevel(game.levelIndex);
   const levelProgress = Math.min(100, (game.xp / needed) * 100);
+  const streakLabel = `${game.streak} ${game.streak === 1 ? "day" : "days"}`;
 
   return (
     <AppScreen title="Player Status" kicker="SYSTEM STATUS">
@@ -46,8 +47,8 @@ export default function StatusScreen() {
       <View className="mb-8 flex-row gap-8">
         <View className="flex-1">
           <Text className="text-xs font-semibold tracking-[1.5px] text-muted-foreground">STREAK</Text>
-          <Text className="mt-1 text-2xl font-semibold tabular-nums text-primary">{game.streak} days</Text>
-          <Text className="mt-1 text-xs text-muted-foreground">Best: {game.bestStreak} days</Text>
+          <Text className="mt-1 text-2xl font-semibold tabular-nums text-primary">{streakLabel}</Text>
+          <Text className="mt-1 text-xs text-muted-foreground">Best: {game.bestStreak} {game.bestStreak === 1 ? "day" : "days"}</Text>
         </View>
         <View className="flex-1">
           <Text className="text-xs font-semibold tracking-[1.5px] text-muted-foreground">NEXT TARGET</Text>
@@ -69,7 +70,7 @@ export default function StatusScreen() {
         ))}
       </View>
 
-      <Text className="mt-8 text-xs leading-5 text-muted-foreground">Progress is saved on this phone. Sign-in to restore an existing web save will be added when phone account access is connected.</Text>
+      <Text className="mt-8 text-xs leading-5 text-muted-foreground">Guest progress is saved on this phone.</Text>
     </AppScreen>
   );
 }

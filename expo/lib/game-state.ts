@@ -35,7 +35,7 @@ function normalize(raw: unknown): GameState | null {
     const value = id === "cross" ? (oldProgress["cross"] ?? oldProgress["run"]) : oldProgress[id];
     progress[id] = typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0;
   }
-  const completed = (Array.isArray(record.completed) ? record.completed : [])
+  const completed = (Array.isArray(record.completed) ? (record.completed as string[]) : [])
     .map((quest) => (quest === "run" ? "cross" : quest))
     .filter((quest): quest is QuestId => (QUEST_IDS as string[]).includes(quest));
   const levelIndex = typeof record.levelIndex === "number" ? record.levelIndex : base.levelIndex;

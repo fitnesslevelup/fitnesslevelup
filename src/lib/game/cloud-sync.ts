@@ -69,7 +69,7 @@ async function push(): Promise<boolean> {
   set({ status: "syncing" });
   const { error } = await supabase.from("player_progress").upsert({
     user_id: userId,
-    state: getState() as unknown as Json,
+    state: getState() as unknown as NonNullable<Json>,
     updated_at: new Date().toISOString(),
   });
   if (error) {
