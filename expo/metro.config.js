@@ -1,7 +1,9 @@
 const { getDefaultConfig } = require("expo/metro-config");
 const { withNativeWind } = require("nativewind/metro");
+const path = require("node:path");
 
 const config = getDefaultConfig(__dirname);
+config.watchFolders = [...config.watchFolders, path.resolve(__dirname, "../src/lib/game")];
 
 // 3D: self-contained binary glTF models and HDR environment maps ship as assets.
 config.resolver.assetExts.push("glb", "hdr");
