@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Solo Streak Status",
+    "slug": "p37a64f6c7d795a9f87c47765b9865f7d",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p37a64f6c7d795a9f87c47765b9865f7d",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.solostreakstatus.ws72m2"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.solostreakstatus.ws72m2"
+    }
+  }
+}
