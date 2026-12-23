@@ -16,17 +16,18 @@ export type Database = {
     Tables: {
       player_progress: {
         Row: {
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          state: Json
+          state: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
