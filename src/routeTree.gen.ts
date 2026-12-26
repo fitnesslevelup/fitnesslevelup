@@ -15,6 +15,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as QuestsRouteImport } from './routes/quests'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RivalsRouteImport } from './routes/rivals'
+import { Route as ApiPublicPlayerProgressRouteImport } from './routes/api/public/player-progress'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const RivalsRoute = RivalsRouteImport.update({
   path: '/rivals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPlayerProgressRoute = ApiPublicPlayerProgressRouteImport.update({
+  id: '/api/public/player-progress',
+  path: '/api/public/player-progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/quests': typeof QuestsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rivals': typeof RivalsRoute
+  '/api/public/player-progress': typeof ApiPublicPlayerProgressRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/quests': typeof QuestsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rivals': typeof RivalsRoute
+  '/api/public/player-progress': typeof ApiPublicPlayerProgressRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/quests': typeof QuestsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rivals': typeof RivalsRoute
+  '/api/public/player-progress': typeof ApiPublicPlayerProgressRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/quests'
     | '/reset-password'
     | '/rivals'
+    | '/api/public/player-progress'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/quests'
     | '/reset-password'
     | '/rivals'
+    | '/api/public/player-progress'
     | '/api/public/version'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/quests'
     | '/reset-password'
     | '/rivals'
+    | '/api/public/player-progress'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   QuestsRoute: typeof QuestsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RivalsRoute: typeof RivalsRoute
+  ApiPublicPlayerProgressRoute: typeof ApiPublicPlayerProgressRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RivalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/player-progress': {
+      id: '/api/public/player-progress'
+      path: '/api/public/player-progress'
+      fullPath: '/api/public/player-progress'
+      preLoaderRoute: typeof ApiPublicPlayerProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuestsRoute: QuestsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RivalsRoute: RivalsRoute,
+  ApiPublicPlayerProgressRoute: ApiPublicPlayerProgressRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
