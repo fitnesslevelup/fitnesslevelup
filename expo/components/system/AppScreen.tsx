@@ -13,6 +13,7 @@ export function AppScreen({ title, kicker, children }: { title: string; kicker?:
     <ScrollView
       className="flex-1 bg-background"
       contentContainerStyle={{ paddingTop: top, paddingHorizontal: 20, paddingBottom: 24 + tabClearance }}
+      keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
       <View className="mb-8">

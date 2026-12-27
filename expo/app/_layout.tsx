@@ -19,6 +19,7 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { CloudSyncBridge } from "../lib/cloud-sync";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -84,6 +85,7 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
+                <CloudSyncBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
                   <Stack

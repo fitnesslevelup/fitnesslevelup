@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { AppScreen, Meter, SectionTitle } from "@/components/system/AppScreen";
 import { RANK_NAMES, levelInfo, rivalForLevel, stats, totalXpToFinish, xpNeeded } from "@/lib/game";
 import { useGame } from "@/lib/game-state";
+import { useCloudSaveStatus } from "@/lib/cloud-sync";
 
 const statOrder = ["STR", "VIT", "AGI", "END", "PER", "FOC"] as const;
 const statNames: Record<(typeof statOrder)[number], string> = {
@@ -16,6 +17,7 @@ const statNames: Record<(typeof statOrder)[number], string> = {
 
 export default function StatusScreen() {
   const game = useGame();
+  const cloudStatus = useCloudSaveStatus();
   const info = levelInfo(game.levelIndex);
   const values = stats(game);
   const needed = xpNeeded(game.levelIndex);
@@ -70,7 +72,9 @@ export default function StatusScreen() {
         ))}
       </View>
 
-      <Text className="mt-8 text-xs leading-5 text-muted-foreground">Guest progress is saved on this phone.</Text>
+      <Text className="mt-8 text-xs leading-5 text-muted-foreground">
+        {cloudStatus === "synced" ? "Your progress is saved online and on this phone." : "Guest progress is saved on this phone. Sign in from Account to restore or sync a web save."}
+      </Text>
     </AppScreen>
   );
 }
